@@ -2,6 +2,11 @@
 A ledger-based blockchain custody wallet backend.
 
 ## Architecture
+
+- [System Architecture](#architecture)
+- [Withdrawal Flow](docs/withdrawal-flow.md)
+- [Deposit Flow](docs/deposit-flow.md)
+
 ```mermaid
 flowchart LR
     subgraph APP["사용자 요청 영역"]
