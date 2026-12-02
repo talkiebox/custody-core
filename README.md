@@ -23,6 +23,7 @@ Four independent services make up the project. The diagram describes the target 
 - [Deposit Flow](docs/deposit-flow.md)
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f0fa", "primaryTextColor": "#25364a", "primaryBorderColor": "#7b9bbd", "lineColor": "#718096", "secondaryColor": "#f1f5f9", "secondaryTextColor": "#34465c", "secondaryBorderColor": "#cbd5e1", "tertiaryColor": "#f1f5f9", "tertiaryTextColor": "#34465c", "tertiaryBorderColor": "#cbd5e1", "clusterBkg": "#f1f5f9", "clusterBorder": "#cbd5e1", "edgeLabelBackground": "#ffffff"}}}%%
 flowchart LR
     subgraph APP["사용자 요청 영역"]
         direction TB
@@ -74,24 +75,13 @@ flowchart LR
     CORE <-->|"REST API · 조회 / TX 전파"| GATEWAY_PATH
     CORE <-->|"REST API · 서명 요청 / signedTx"| WALLET_SERVICE
 
-    classDef web fill:#f1f5f9,stroke:#64748b,color:#334155
-    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef gateway fill:#dbeafe,stroke:#2563eb,color:#1e3a8a
-    classDef wallet fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-    classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
-    classDef external fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    classDef component fill:#e8f0fa,stroke:#7b9bbd,color:#25364a
+    class USER,WEB,LEDGER,GW,WALLET,DB,RPC,CHAIN component
 
-    class USER,WEB web
-    class LEDGER core
-    class GW gateway
-    class WALLET wallet
-    class DB storage
-    class RPC,CHAIN external
-
-    style APP fill:#f8fafc,stroke:#cbd5e1
-    style CORE fill:#f0fdf4,stroke:#86efac
-    style GATEWAY_PATH fill:#f8fafc,stroke:#cbd5e1,stroke-dasharray:5 5
-    style GATEWAY_SERVICE fill:#eff6ff,stroke:#93c5fd
-    style EXTERNAL fill:#faf5ff,stroke:#d8b4fe
-    style WALLET_SERVICE fill:#fff7ed,stroke:#ea580c,stroke-width:2px
+    style APP fill:#f1f5f9,stroke:#cbd5e1,color:#34465c
+    style CORE fill:#f1f5f9,stroke:#cbd5e1,color:#34465c
+    style GATEWAY_PATH fill:#f1f5f9,stroke:#cbd5e1,color:#34465c,stroke-dasharray:5 5
+    style GATEWAY_SERVICE fill:#f1f5f9,stroke:#cbd5e1,color:#34465c
+    style EXTERNAL fill:#f1f5f9,stroke:#cbd5e1,color:#34465c
+    style WALLET_SERVICE fill:#f1f5f9,stroke:#7b9bbd,color:#34465c,stroke-width:2px
 ```
