@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleAsyncOptions } from '@nestjs/typeorm';
+import { WithdrawalEntity } from '../withdrawals/withdrawal.entity';
 
 export const databaseConfig: TypeOrmModuleAsyncOptions = {
   inject: [ConfigService],
@@ -11,10 +12,11 @@ export const databaseConfig: TypeOrmModuleAsyncOptions = {
     password: configService.getOrThrow<string>('DB_PASSWORD'),
     database: configService.getOrThrow<string>('DB_NAME'),
     autoLoadEntities: true,
+    entities: [WithdrawalEntity],
     entityPrefix: 'ledger_',
     migrationsTableName: 'ledger_migrations',
     synchronize: false,
-    logging: configService.getOrThrow<boolean>('DB_LOGGING'),
+    logging: false,
     retryAttempts: configService.getOrThrow<number>('DB_RETRY_ATTEMPTS'),
     retryDelay: configService.getOrThrow<number>('DB_RETRY_DELAY'),
   }),

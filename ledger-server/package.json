@@ -11,7 +11,9 @@
     "start:dev": "nest start --watch",
     "start:prod": "node dist/main",
     "test": "jest",
-    "test:e2e": "jest --config ./test/jest-e2e.json"
+    "test:e2e": "jest --config ./test/jest-e2e.json",
+    "migration:run": "node --env-file=.env ./node_modules/typeorm/cli-ts-node-commonjs.js migration:run -d src/config/data-source.ts",
+    "migration:show": "node --env-file=.env ./node_modules/typeorm/cli-ts-node-commonjs.js migration:show -d src/config/data-source.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.27",
@@ -20,6 +22,7 @@
     "@nestjs/platform-express": "^11.1.27",
     "@nestjs/swagger": "^11.4.4",
     "@nestjs/typeorm": "^11.0.3",
+    "ethers": "^6.17.0",
     "pg": "^8.22.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
@@ -44,5 +47,10 @@
   },
   "engines": {
     "node": ">=24.11.0"
+  },
+  "overrides": {
+    "ethers": {
+      "ws": "^8.23.0"
+    }
   }
 }

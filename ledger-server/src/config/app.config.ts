@@ -8,7 +8,8 @@ export function configureApp(app: INestApplication): number {
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Custody Core Ledger')
-    .setDescription('Ledger service for withdrawal orchestration and transaction history. Currently exposes health only.')
+    .setDescription('Internal Sepolia ETH withdrawal orchestration and transaction history')
+    .addBearerAuth()
     .setVersion('1.0')
     .addServer(`http://localhost:${port}`, 'Local')
     .build();

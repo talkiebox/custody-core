@@ -2,28 +2,32 @@
 
 출금 처리와 거래 이력 관리를 담당하는 ledger 서비스를 갖춘 블록체인 커스터디 지갑 백엔드입니다.
 
-네 개의 독립적인 서버로 구성됩니다. 아래 다이어그램은 목표 아키텍처이며, 입출금 처리와 거래 이력 기능은 아직 구현되지 않았습니다.
+네 개의 독립적인 서버로 구성됩니다. 아래 다이어그램을 기준으로 Sepolia ETH 출금과 출금 이력 기능을 구현했습니다. 입금 감지·기록은 검토용 초안 단계입니다.
 
 | 서버 | 기술 스택 | 기본 포트 | 현재 구현 범위 |
 | --- | --- | --- | --- |
-| web | Java / Spring Boot | 8080 | 지갑 조회·송금 화면, gateway를 통한 계정 조회 |
-| gateway | TypeScript / NestJS | 3001 | 온체인 잔고·nonce 조회, 헬스 체크, Swagger |
-| wallet | TypeScript / NestJS / PostgreSQL | 3002 | DB 연결, 헬스 체크, Swagger |
-| [ledger](ledger-server/README.md) | TypeScript / NestJS / PostgreSQL | 3003 | DB 설정, 헬스 체크, Swagger, 자동화 테스트 |
+| web | Java / Spring Boot | 8080 | 계정 조회, 로그인 없는 운영자 지갑 출금·상태·이력 화면 |
+| gateway | TypeScript / NestJS | 3001 | 잔고·nonce·가스·수수료 조회, 거래 전파·receipt 조회 |
+| wallet | TypeScript / NestJS / PostgreSQL | 3002 | 운영자·일반 지갑 구분, 암호화 저장, 오프라인 서명 |
+| [ledger](ledger-server/README.md) | TypeScript / NestJS / PostgreSQL | 3003 | 출금 조율·이력, 중복 방지, 재처리·최종성 추적 |
 
 - 온체인 잔고 조회: 브라우저 → web → gateway → 블록체인.
 - 출금 요청: 브라우저 → web → ledger. ledger가 gateway의 조회·전파와 wallet의 서명을 조율합니다.
 - 거래 이력 조회: 브라우저 → web → ledger → PostgreSQL의 ledger 소유 테이블.
 - ledger는 거래 이력과 처리 상태를 기록합니다. 화면에 표시하는 온체인 잔고는 네트워크에서 조회합니다.
-- wallet과 ledger는 하나의 PostgreSQL DB를 공유하되 각자의 테이블을 관리합니다. ledger 엔티티에는 `ledger_` 접두사를 사용하고, 마이그레이션 이력은 `ledger_migrations`에 기록합니다. 현재 거래 테이블은 아직 없습니다.
+- wallet과 ledger는 하나의 PostgreSQL DB를 공유하되 각자의 테이블을 관리합니다. ledger 엔티티에는 `ledger_` 접두사를 사용하고, 마이그레이션 이력은 `ledger_migrations`에 기록합니다. 출금 기록은 `ledger_withdrawals`, 지갑은 `wallet_keys`에 저장하며 명시적인 마이그레이션으로 생성합니다.
+
+## 출금 실행
+
+설정·마이그레이션·지갑 생성·실행 명령과 API 계약은 [출금 기능 안내](docs/withdrawals.md)를 참고하세요. 첫 구현은 **Sepolia ETH / 로그인 없는 웹 출금 / DB 운영자 지갑 자동 선택**을 지원합니다. 실제 테스트넷 출금에는 환경변수 설정과 테스트 ETH가 필요합니다.
 
 <a id="architecture"></a>
 
-## 아키텍처
+## Architecture
 
-- [전체 시스템 구조](#architecture)
-- [출금 흐름](docs/withdrawal-flow.md)
-- [입금 흐름 — 검토용 초안](docs/deposit-flow.md)
+- [System Architecture](#architecture)
+- [Withdrawal Flow](docs/withdrawal-flow.md)
+- [Deposit Flow — Draft](docs/deposit-flow.md)
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"background": "#ffffff", "primaryColor": "#e8f0fa", "primaryTextColor": "#25364a", "primaryBorderColor": "#7b9bbd", "lineColor": "#718096", "secondaryColor": "#f1f5f9", "secondaryTextColor": "#34465c", "secondaryBorderColor": "#cbd5e1", "tertiaryColor": "#f1f5f9", "tertiaryTextColor": "#34465c", "tertiaryBorderColor": "#cbd5e1", "clusterBkg": "#f1f5f9", "clusterBorder": "#cbd5e1", "edgeLabelBackground": "#ffffff"}}}%%

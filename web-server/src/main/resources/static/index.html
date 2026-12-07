@@ -71,6 +71,11 @@
                     <h2 id="transfer-title">코인 전송</h2>
                 </div>
 
+                <div class="transfer-account">
+                    <span class="metric-label">운영자 지갑에서 출금</span>
+                    <p class="address-value" id="sender-address">운영자 지갑 조회 중</p>
+                </div>
+
                 <label class="input-field" for="recipient-address">
                     <span>상대방 주소</span>
                     <input
@@ -89,10 +94,9 @@
                     <input
                         id="transfer-amount"
                         name="amount"
-                        type="number"
+                        type="text"
                         inputmode="decimal"
-                        min="0"
-                        step="0.000001"
+                        maxlength="79"
                         placeholder="0.05"
                         required
                     >
@@ -131,8 +135,12 @@
                 </article>
             </div>
         </section>
+        <section class="history-panel surface-panel" aria-label="출금 이력">
+            <h2>출금 이력</h2>
+            <ul id="withdrawal-history">출금 이력 조회 중</ul>
+        </section>
     </main>
 
-    <script src="/app.js?v=20260628-real-account-query" defer></script>
+    <script src="/app.js?v=operator-wallet-v3" defer></script>
 </body>
 </html>

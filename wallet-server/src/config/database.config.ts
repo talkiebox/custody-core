@@ -1,5 +1,6 @@
 import { ConfigService } from '@nestjs/config';
 import { TypeOrmModuleAsyncOptions } from '@nestjs/typeorm';
+import { WalletEntity } from '../wallets/wallet.entity';
 
 const getNumber = (
   configService: ConfigService,
@@ -17,8 +18,10 @@ export const databaseConfig: TypeOrmModuleAsyncOptions = {
     password: configService.get<string>('DB_PASSWORD'),
     database: configService.get<string>('DB_NAME', 'portfolio_wallet'),
     autoLoadEntities: true,
-    synchronize: configService.get<string>('DB_SYNCHRONIZE', 'false') === 'true',
-    logging: configService.get<string>('DB_LOGGING', 'false') === 'true',
+    entities: [WalletEntity],
+    migrationsTableName: 'wallet_migrations',
+    synchronize: false,
+    logging: false,
     retryAttempts: getNumber(configService, 'DB_RETRY_ATTEMPTS', 3),
     retryDelay: getNumber(configService, 'DB_RETRY_DELAY', 3000),
   }),

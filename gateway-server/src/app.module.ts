@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AccountsModule } from './accounts/accounts.module';
 import { HealthController } from './health/health.controller';
+import { TransactionsModule } from './transactions/transactions.module';
 
 @Module({
   imports: [
@@ -9,6 +10,7 @@ import { HealthController } from './health/health.controller';
       isGlobal: true,
     }),
     AccountsModule,
+    TransactionsModule,
   ],
   controllers: [HealthController],
   providers: [],

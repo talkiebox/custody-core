@@ -22,6 +22,10 @@ describe('HealthController (e2e)', () => {
     await app.close();
   });
 
+  it('rejects unauthenticated transaction broadcasting', async () => {
+    await request(app.getHttpServer()).post('/api/v1/transactions/broadcast').send({}).expect(401);
+  });
+
   it('/api/v1/health (GET)', () => {
     return request(app.getHttpServer())
       .get('/api/v1/health')

@@ -1,6 +1,8 @@
 package io.ellice.web.api;
 
 import io.ellice.web.application.AccountQueryService;
+import io.ellice.web.config.SecurityConfig;
+import org.springframework.context.annotation.Import;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -14,6 +16,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(AccountController.class)
+@Import(SecurityConfig.class)
 class AccountControllerTest {
 
 	@Autowired

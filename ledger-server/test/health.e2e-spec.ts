@@ -37,6 +37,11 @@ describe('Ledger HTTP API (e2e)', () => {
     expect(new Date(response.body.timestamp).toISOString()).toBe(response.body.timestamp);
   });
 
+  it('protects withdrawal APIs without touching the database', async () => {
+    await request(app!.getHttpServer()).post('/api/v1/withdrawals').send({}).expect(401);
+    await request(app!.getHttpServer()).get('/api/v1/withdrawals').expect(401);
+  });
+
   it('exposes Swagger UI', async () => {
     await request(app!.getHttpServer()).get('/api/').expect(200).expect('Content-Type', /html/);
   });

@@ -51,7 +51,8 @@ input {
     grid-template-columns: minmax(320px, 0.9fr) minmax(420px, 1.1fr);
     grid-template-areas:
         "lookup wallet"
-        "transfer transfer-result";
+        "transfer transfer-result"
+        "history history";
     grid-template-rows: auto auto;
     gap: 24px;
     align-items: stretch;
@@ -97,6 +98,43 @@ input {
 
 .transfer-result-panel {
     grid-area: transfer-result;
+}
+
+.transfer-account {
+    color: var(--md-on-surface-variant);
+    font-size: 0.86rem;
+}
+
+.transfer-account p {
+    margin: 10px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.history-panel {
+    grid-area: history;
+    min-width: 0;
+    padding: 24px 32px;
+}
+
+#withdrawal-history {
+    display: grid;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+    color: var(--md-on-surface-variant);
+}
+
+#withdrawal-history button {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--transfer-border);
+    border-radius: 12px;
+    background: var(--transfer-inner);
+    color: var(--md-on-surface);
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
 }
 
 .transfer-panel,
@@ -423,7 +461,8 @@ h1 {
             "lookup"
             "wallet"
             "transfer"
-            "transfer-result";
+            "transfer-result"
+            "history";
         align-items: start;
         padding: 28px 0;
     }
