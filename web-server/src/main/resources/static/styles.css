@@ -204,6 +204,12 @@ h1 {
     transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
 }
 
+.input-field input::placeholder {
+    color: #a19ba8;
+    font-weight: 400;
+    opacity: 1;
+}
+
 .lookup-panel .input-field input {
     min-height: 50px;
 }
